@@ -21,9 +21,14 @@
             min-height: 297mm;
             padding: 15mm;
             margin: auto;
-            background: white;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            background-color: white;
+            /* Latar belakang imej biru yang ditapis dengan lapisan putih agar teks mudah dibaca */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), url('metropolis-digital-a-3d-rendering-of-futuristic-city-on-blue-background_9752427.jpg!sw800.jpeg');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
             box-sizing: border-box;
+            position: relative;
         }
         @media (max-width: 1024px) {
             .opr-preview-container {
@@ -41,25 +46,25 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- Header Navigation -->
-    <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-50">
+    <!-- Header Navigation (Theme: Blue-Purple Gradient) -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-950 to-purple-900 text-white shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-3">
-                <div class="bg-white p-2 rounded-full w-10 h-10 flex items-center justify-center text-emerald-800 font-extrabold text-xl shadow-inner">
-                    <i class="fa-solid fa-school"></i>
-                </div>
+                <img src="LOGO SKSK.png" alt="Logo SK Sg Kenyah" class="w-11 h-11 object-contain bg-white p-1 rounded-full shadow-md">
                 <div>
-                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight">eOPR SK SUNGAI KENYAH</h1>
-                    <p class="text-xs text-emerald-200">Sistem Laporan Satu Muka Surat Sekolah Kebangsaan Sungai Kenyah</p>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight flex items-center gap-2">
+                        eOPR SK SUNGAI KENYAH
+                    </h1>
+                    <p class="text-xs text-blue-200">Sistem Laporan Satu Muka Surat Sekolah Kebangsaan Sungai Kenyah</p>
                 </div>
             </div>
             <div class="flex gap-2">
-                <button onclick="isiDataContoh()" class="bg-emerald-700 hover:bg-emerald-600 px-4 py-2 rounded-lg text-sm font-medium transition duration-150 flex items-center gap-2 border border-emerald-500">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> Lihat Contoh
+                <button onclick="isiDataContoh()" class="bg-blue-700/80 hover:bg-blue-600 px-4 py-2 rounded-lg text-sm font-medium transition duration-150 flex items-center gap-2 border border-blue-500/50">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Contoh Data
                 </button>
-                <button onclick="set semulaBorang()" class="bg-rose-700 hover:bg-rose-600 px-4 py-2 rounded-lg text-sm font-medium transition duration-150 flex items-center gap-2">
+                <button onclick="setSemulaBorang()" class="bg-rose-700 hover:bg-rose-600 px-4 py-2 rounded-lg text-sm font-medium transition duration-150 flex items-center gap-2">
                     <i class="fa-solid fa-trash-can"></i> Kosongkan
                 </button>
             </div>
@@ -70,31 +75,31 @@
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         <!-- PANEL LEFT: Borang Input (5 Columns) -->
-        <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-6 h-fit max-h-[85vh] overflow-y-auto sticky top-20">
+        <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6 h-fit max-h-[85vh] overflow-y-auto sticky top-20">
             <div class="border-b border-slate-100 pb-4">
                 <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <i class="fa-solid fa-pen-to-square text-emerald-600"></i>
-                    Maklumat Program / Aktiviti
+                    <i class="fa-solid fa-pen-to-square text-blue-700"></i>
+                    Maklumat Laporan OPR
                 </h2>
-                <p class="text-xs text-slate-500">Sila masukkan butiran program anda untuk menjana eOPR.</p>
+                <p class="text-xs text-slate-500">Sila masukkan butiran program anda untuk menjana draf eOPR biru-ungu.</p>
             </div>
 
             <form id="oprForm" class="space-y-4" onsubmit="event.preventDefault();">
                 <!-- Tajuk Program -->
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Tajuk Program <span class="text-rose-500">*</span></label>
-                    <input type="text" id="inputTajuk" oninput="kemaskiniLaporan()" placeholder="Contoh: Program Sayangi Sungai Kita" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+                    <input type="text" id="inputTajuk" oninput="kemaskiniLaporan()" placeholder="Contoh: Program Sayangi Sungai Kita" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
                 </div>
 
                 <!-- Tarikh & Tempat -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Tarikh Program <span class="text-rose-500">*</span></label>
-                        <input type="date" id="inputTarikh" oninput="kemaskiniLaporan()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+                        <input type="date" id="inputTarikh" oninput="kemaskiniLaporan()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Tempat Program <span class="text-rose-500">*</span></label>
-                        <input type="text" id="inputTempat" oninput="kemaskiniLaporan()" placeholder="Contoh: Dewan SK Sungai Kenyah" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+                        <input type="text" id="inputTempat" oninput="kemaskiniLaporan()" placeholder="Contoh: Dewan SK Sungai Kenyah" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
                     </div>
                 </div>
 
@@ -102,11 +107,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Disediakan Oleh <span class="text-rose-500">*</span></label>
-                        <input type="text" id="inputDisediakan" oninput="kemaskiniLaporan()" placeholder="Nama Guru Penyelaras" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+                        <input type="text" id="inputDisediakan" oninput="kemaskiniLaporan()" placeholder="Nama Guru Penyelaras" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Disahkan Oleh <span class="text-rose-500">*</span></label>
-                        <input type="text" id="inputDisahkan" oninput="kemaskiniLaporan()" placeholder="Nama Guru Besar / PK" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition">
+                        <input type="text" id="inputDisahkan" oninput="kemaskiniLaporan()" placeholder="Nama Guru Besar / PK" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
                     </div>
                 </div>
 
@@ -114,14 +119,14 @@
                 <div>
                     <div class="flex justify-between items-center mb-1">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Objektif Program <span class="text-rose-500">*</span></label>
-                        <button type="button" onclick="tambahObjektifInput()" class="text-xs text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1">
+                        <button type="button" onclick="tambahObjektifInput()" class="text-xs text-blue-700 hover:text-blue-800 font-bold flex items-center gap-1">
                             <i class="fa-solid fa-plus-circle"></i> Tambah
                         </button>
                     </div>
                     <div id="objektifContainer" class="space-y-2">
-                        <!-- Objektif inputs will be rendered here dynamically -->
+                        <!-- Objektif inputs dynamically rendered -->
                         <div class="flex items-center gap-2 obj-item">
-                            <input type="text" oninput="kemaskiniLaporan()" placeholder="Objektif 1" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition obj-input">
+                            <input type="text" oninput="kemaskiniLaporan()" placeholder="Objektif 1" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition obj-input">
                         </div>
                     </div>
                 </div>
@@ -129,7 +134,7 @@
                 <!-- Rumusan -->
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Rumusan Program <span class="text-rose-500">*</span></label>
-                    <textarea id="inputRumusan" oninput="kemaskiniLaporan()" rows="4" placeholder="Nyatakan rumusan keseluruhan program, maklum balas peserta, impak program serta cadangan penambahbaikan..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"></textarea>
+                    <textarea id="inputRumusan" oninput="kemaskiniLaporan()" rows="4" placeholder="Nyatakan rumusan program..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"></textarea>
                 </div>
 
                 <!-- Gambar & Kapsyen (4 keping) -->
@@ -137,27 +142,27 @@
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Gambar Rekod Aktiviti (Maksimum 4 keping)</label>
                     <div class="grid grid-cols-2 gap-3">
                         <!-- Slot Gambar 1 -->
-                        <div class="p-3 border border-slate-200 rounded-lg bg-slate-50 space-y-2">
+                        <div class="p-2.5 border border-slate-200 rounded-lg bg-slate-50 space-y-2">
                             <span class="text-xs font-bold text-slate-700">Gambar 1</span>
-                            <input type="file" id="fileImg1" accept="image/*" onchange="prosesGambar(this, 1)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                            <input type="file" id="fileImg1" accept="image/*" onchange="prosesGambar(this, 1)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                             <input type="text" id="captionImg1" oninput="kemaskiniLaporan()" placeholder="Kapsyen Gambar 1" class="w-full px-2 py-1 border border-slate-300 rounded text-xs">
                         </div>
                         <!-- Slot Gambar 2 -->
-                        <div class="p-3 border border-slate-200 rounded-lg bg-slate-50 space-y-2">
+                        <div class="p-2.5 border border-slate-200 rounded-lg bg-slate-50 space-y-2">
                             <span class="text-xs font-bold text-slate-700">Gambar 2</span>
-                            <input type="file" id="fileImg2" accept="image/*" onchange="prosesGambar(this, 2)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                            <input type="file" id="fileImg2" accept="image/*" onchange="prosesGambar(this, 2)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                             <input type="text" id="captionImg2" oninput="kemaskiniLaporan()" placeholder="Kapsyen Gambar 2" class="w-full px-2 py-1 border border-slate-300 rounded text-xs">
                         </div>
                         <!-- Slot Gambar 3 -->
-                        <div class="p-3 border border-slate-200 rounded-lg bg-slate-50 space-y-2">
+                        <div class="p-2.5 border border-slate-200 rounded-lg bg-slate-50 space-y-2">
                             <span class="text-xs font-bold text-slate-700">Gambar 3</span>
-                            <input type="file" id="fileImg3" accept="image/*" onchange="prosesGambar(this, 3)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                            <input type="file" id="fileImg3" accept="image/*" onchange="prosesGambar(this, 3)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                             <input type="text" id="captionImg3" oninput="kemaskiniLaporan()" placeholder="Kapsyen Gambar 3" class="w-full px-2 py-1 border border-slate-300 rounded text-xs">
                         </div>
                         <!-- Slot Gambar 4 -->
-                        <div class="p-3 border border-slate-200 rounded-lg bg-slate-50 space-y-2">
+                        <div class="p-2.5 border border-slate-200 rounded-lg bg-slate-50 space-y-2">
                             <span class="text-xs font-bold text-slate-700">Gambar 4</span>
-                            <input type="file" id="fileImg4" accept="image/*" onchange="prosesGambar(this, 4)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                            <input type="file" id="fileImg4" accept="image/*" onchange="prosesGambar(this, 4)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                             <input type="text" id="captionImg4" oninput="kemaskiniLaporan()" placeholder="Kapsyen Gambar 4" class="w-full px-2 py-1 border border-slate-300 rounded text-xs">
                         </div>
                     </div>
@@ -168,7 +173,7 @@
                     <button type="button" onclick="simpanLaporan()" class="w-full py-3 px-4 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-lg text-sm transition shadow-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i> Simpan Draf
                     </button>
-                    <button type="button" onclick="muatTurunPDF()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm transition shadow-md flex items-center justify-center gap-2">
+                    <button type="button" onclick="muatTurunPDF()" class="w-full py-3 px-4 bg-gradient-to-r from-blue-700 to-purple-700 hover:from-blue-800 hover:to-purple-800 text-white font-semibold rounded-lg text-sm transition shadow-md flex items-center justify-center gap-2">
                         <i class="fa-solid fa-file-pdf"></i> Jana OPR (PDF)
                     </button>
                 </div>
@@ -181,58 +186,53 @@
             <!-- Panduan atas draf -->
             <div class="w-full flex justify-between items-center mb-3">
                 <span class="text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                    <span class="inline-block w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
-                    Paparan Cetakan A4 (Live)
+                    <span class="inline-block w-2.5 h-2.5 bg-blue-600 rounded-full animate-pulse"></span>
+                    Paparan Cetakan A4 (Tema Biru-Ungu)
                 </span>
                 <span class="text-xs text-slate-400">Dimensi Sebenar Laporan OPR</span>
             </div>
 
             <!-- PDF Template Container -->
-            <div class="opr-preview-container w-full overflow-x-auto border border-slate-200 rounded-2xl bg-slate-300 p-4 shadow-inner flex justify-center">
+            <div class="opr-preview-container w-full overflow-x-auto border border-slate-200 rounded-2xl bg-slate-800 p-4 shadow-inner flex justify-center">
                 
                 <div id="opr-pdf-template" class="opr-page text-black">
                     <!-- LOGO & HEADER SEKOLAH -->
-                    <div class="flex items-center justify-between border-b-4 border-emerald-800 pb-3 mb-4">
-                        <div class="flex items-center gap-3">
-                            <!-- SVG Crest SK Sungai Kenyah -->
-                            <svg class="w-16 h-16 text-emerald-800" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="3" fill="#ecfdf5"/>
-                                <path d="M50 15 L20 40 L30 40 L30 80 L70 80 L70 40 L80 40 Z" fill="currentColor"/>
-                                <circle cx="50" cy="45" r="8" fill="#fbbf24"/>
-                                <rect x="42" y="60" width="16" height="20" fill="#ecfdf5"/>
-                            </svg>
+                    <div class="flex items-center justify-between border-b-4 border-blue-900 pb-3 mb-4">
+                        <div class="flex items-center gap-4">
+                            <!-- Logo Sekolah Digantikan dengan LOGO SKSK.png -->
+                            <img src="LOGO SKSK.png" alt="Logo Sekolah" class="w-16 h-auto object-contain">
                             <div>
-                                <h2 class="text-sm font-bold tracking-wide text-slate-500 uppercase">One Page Report (OPR)</h2>
-                                <h1 class="text-lg font-extrabold text-emerald-900 leading-tight">SEKOLAH KEBANGSAAN SUNGAI KENYAH</h1>
-                                <p class="text-[10px] text-slate-600 font-medium">Laporan Ringkas Aktiviti / Program Sekolah</p>
+                                <h2 class="text-xs font-bold tracking-widest text-purple-800 uppercase">One Page Report (OPR)</h2>
+                                <h1 class="text-lg font-extrabold text-blue-950 leading-tight">SEKOLAH KEBANGSAAN SUNGAI KENYAH</h1>
+                                <p class="text-[10px] text-slate-600 font-semibold tracking-wide">ILMU, AMAL, BAKTI &bull; SERIAN</p>
                             </div>
                         </div>
                         <div class="text-right">
-                            <span class="bg-emerald-800 text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-wider">SK SUNGAI KENYAH</span>
+                            <span class="bg-gradient-to-r from-blue-800 to-purple-800 text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-wider">SK SG KENYAH</span>
                         </div>
                     </div>
 
-                    <!-- BUTIRAN PROGRAM (TABLE FORMAT) -->
+                    <!-- BUTIRAN PROGRAM (TABLE FORMAT - THEME BLUE-PURPLE) -->
                     <div class="mb-4">
-                        <table class="w-full text-xs border-collapse border border-slate-400">
+                        <table class="w-full text-xs border-collapse border border-blue-900">
                             <thead>
-                                <tr class="bg-emerald-800 text-white">
-                                    <th class="border border-slate-400 px-3 py-1.5 text-left font-bold uppercase tracking-wider w-1/4">Perkara</th>
-                                    <th class="border border-slate-400 px-3 py-1.5 text-left font-bold uppercase tracking-wider w-3/4">Butiran Laporan</th>
+                                <tr class="bg-gradient-to-r from-blue-900 to-purple-900 text-white">
+                                    <th class="border border-blue-900 px-3 py-1.5 text-left font-bold uppercase tracking-wider w-1/4">Perkara</th>
+                                    <th class="border border-blue-900 px-3 py-1.5 text-left font-bold uppercase tracking-wider w-3/4">Butiran Laporan</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="border border-slate-400 px-3 py-1.5 font-bold bg-slate-50">Nama Program / Aktiviti</td>
-                                    <td class="border border-slate-400 px-3 py-1.5 font-semibold text-slate-800" id="pdfTajuk">-</td>
+                                    <td class="border border-blue-900 px-3 py-1.5 font-bold bg-blue-50/50">Nama Program / Aktiviti</td>
+                                    <td class="border border-blue-900 px-3 py-1.5 font-bold text-blue-950" id="pdfTajuk">-</td>
                                 </tr>
                                 <tr>
-                                    <td class="border border-slate-400 px-3 py-1.5 font-bold bg-slate-50">Tarikh Pelaksanaan</td>
-                                    <td class="border border-slate-400 px-3 py-1.5 text-slate-800" id="pdfTarikh">-</td>
+                                    <td class="border border-blue-900 px-3 py-1.5 font-bold bg-blue-50/50">Tarikh Pelaksanaan</td>
+                                    <td class="border border-blue-900 px-3 py-1.5 text-slate-800" id="pdfTarikh">-</td>
                                 </tr>
                                 <tr>
-                                    <td class="border border-slate-400 px-3 py-1.5 font-bold bg-slate-50">Tempat Program</td>
-                                    <td class="border border-slate-400 px-3 py-1.5 text-slate-800" id="pdfTempat">-</td>
+                                    <td class="border border-blue-900 px-3 py-1.5 font-bold bg-blue-50/50">Tempat Program</td>
+                                    <td class="border border-blue-900 px-3 py-1.5 text-slate-800" id="pdfTempat">-</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -241,99 +241,109 @@
                     <!-- OBJEKTIF & RUMUSAN -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <!-- Left Block: Objektif -->
-                        <div class="border border-slate-400 p-3 rounded-lg flex flex-col justify-between">
+                        <div class="border border-blue-900 p-3 rounded-lg flex flex-col justify-between bg-white/60">
                             <div>
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-800 border-b border-slate-300 pb-1 mb-2">
-                                    <i class="fa-solid fa-bullseye mr-1"></i> Objektif Program
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-purple-900 border-b-2 border-purple-200 pb-1 mb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bullseye text-blue-700"></i> Objektif Program
                                 </h3>
-                                <ul class="list-decimal pl-4 text-xs space-y-1.5 text-slate-700 font-medium" id="pdfObjektif">
+                                <ul class="list-decimal pl-4 text-xs space-y-1.5 text-slate-800 font-semibold" id="pdfObjektif">
                                     <li>Tiada objektif dimasukkan.</li>
                                 </ul>
                             </div>
                         </div>
 
                         <!-- Right Block: Rumusan -->
-                        <div class="border border-slate-400 p-3 rounded-lg flex flex-col justify-between">
+                        <div class="border border-blue-900 p-3 rounded-lg flex flex-col justify-between bg-white/60">
                             <div>
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-800 border-b border-slate-300 pb-1 mb-2">
-                                    <i class="fa-solid fa-file-invoice mr-1"></i> Rumusan Aktiviti
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-purple-900 border-b-2 border-purple-200 pb-1 mb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-file-invoice text-blue-700"></i> Rumusan Aktiviti
                                 </h3>
-                                <p class="text-xs text-slate-700 leading-relaxed font-medium whitespace-pre-line" id="pdfRumusan">
+                                <p class="text-xs text-slate-800 leading-relaxed font-medium whitespace-pre-line" id="pdfRumusan">
                                     Sila tulis rumusan atau huraian program di bahagian borang.
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- GAMBAR REKOD (4 GAMBAR DALAM GRID) -->
+                    <!-- GAMBAR REKOD (4 GAMBAR DALAM GRID - SUSUNAN LEBIH RAPAT & FRAME HITAM) -->
                     <div class="mb-4">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-800 border-b border-slate-300 pb-1 mb-3">
-                            <i class="fa-solid fa-camera mr-1"></i> Rekod Gambar & Dokumentasi Aktiviti
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-blue-950 border-b border-blue-300 pb-1 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-camera text-purple-800"></i> Rekod Gambar & Dokumentasi Aktiviti
                         </h3>
-                        <div class="grid grid-cols-2 gap-3">
-                            <!-- Frame 1 -->
-                            <div class="border border-slate-300 p-1.5 rounded bg-slate-50 flex flex-col justify-between">
-                                <div class="w-full aspect-[4/3] bg-slate-200 rounded overflow-hidden flex items-center justify-center border border-dashed border-slate-300">
+                        <!-- Merapatkan susunan dengan gap-2 -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <!-- Frame 1: Frame Hitam Tebal -->
+                            <div class="border-2 border-black p-1 rounded bg-white flex flex-col justify-between shadow-sm">
+                                <div class="w-full aspect-[4/3] bg-slate-200 rounded overflow-hidden flex items-center justify-center">
                                     <img id="pdfImg1" src="" class="hidden w-full h-full object-cover">
                                     <div id="pdfPlaceholderImg1" class="text-center p-2 text-slate-400">
                                         <i class="fa-solid fa-image text-lg mb-1"></i>
-                                        <p class="text-[9px]">Sila muat naik Gambar 1</p>
+                                        <p class="text-[9px]">Gambar 1</p>
                                     </div>
                                 </div>
-                                <p class="text-[10px] font-semibold text-center mt-1.5 text-slate-700 italic" id="pdfCap1">Gambar 1</p>
+                                <p class="text-[9px] font-bold text-center mt-1 text-black tracking-tight" id="pdfCap1">Gambar 1</p>
                             </div>
 
-                            <!-- Frame 2 -->
-                            <div class="border border-slate-300 p-1.5 rounded bg-slate-50 flex flex-col justify-between">
-                                <div class="w-full aspect-[4/3] bg-slate-200 rounded overflow-hidden flex items-center justify-center border border-dashed border-slate-300">
+                            <!-- Frame 2: Frame Hitam Tebal -->
+                            <div class="border-2 border-black p-1 rounded bg-white flex flex-col justify-between shadow-sm">
+                                <div class="w-full aspect-[4/3] bg-slate-200 rounded overflow-hidden flex items-center justify-center">
                                     <img id="pdfImg2" src="" class="hidden w-full h-full object-cover">
                                     <div id="pdfPlaceholderImg2" class="text-center p-2 text-slate-400">
                                         <i class="fa-solid fa-image text-lg mb-1"></i>
-                                        <p class="text-[9px]">Sila muat naik Gambar 2</p>
+                                        <p class="text-[9px]">Gambar 2</p>
                                     </div>
                                 </div>
-                                <p class="text-[10px] font-semibold text-center mt-1.5 text-slate-700 italic" id="pdfCap2">Gambar 2</p>
+                                <p class="text-[9px] font-bold text-center mt-1 text-black tracking-tight" id="pdfCap2">Gambar 2</p>
                             </div>
 
-                            <!-- Frame 3 -->
-                            <div class="border border-slate-300 p-1.5 rounded bg-slate-50 flex flex-col justify-between">
-                                <div class="w-full aspect-[4/3] bg-slate-200 rounded overflow-hidden flex items-center justify-center border border-dashed border-slate-300">
+                            <!-- Frame 3: Frame Hitam Tebal -->
+                            <div class="border-2 border-black p-1 rounded bg-white flex flex-col justify-between shadow-sm">
+                                <div class="w-full aspect-[4/3] bg-slate-200 rounded overflow-hidden flex items-center justify-center">
                                     <img id="pdfImg3" src="" class="hidden w-full h-full object-cover">
                                     <div id="pdfPlaceholderImg3" class="text-center p-2 text-slate-400">
                                         <i class="fa-solid fa-image text-lg mb-1"></i>
-                                        <p class="text-[9px]">Sila muat naik Gambar 3</p>
+                                        <p class="text-[9px]">Gambar 3</p>
                                     </div>
                                 </div>
-                                <p class="text-[10px] font-semibold text-center mt-1.5 text-slate-700 italic" id="pdfCap3">Gambar 3</p>
+                                <p class="text-[9px] font-bold text-center mt-1 text-black tracking-tight" id="pdfCap3">Gambar 3</p>
                             </div>
 
-                            <!-- Frame 4 -->
-                            <div class="border border-slate-300 p-1.5 rounded bg-slate-50 flex flex-col justify-between">
-                                <div class="w-full aspect-[4/3] bg-slate-200 rounded overflow-hidden flex items-center justify-center border border-dashed border-slate-300">
+                            <!-- Frame 4: Frame Hitam Tebal -->
+                            <div class="border-2 border-black p-1 rounded bg-white flex flex-col justify-between shadow-sm">
+                                <div class="w-full aspect-[4/3] bg-slate-200 rounded overflow-hidden flex items-center justify-center">
                                     <img id="pdfImg4" src="" class="hidden w-full h-full object-cover">
                                     <div id="pdfPlaceholderImg4" class="text-center p-2 text-slate-400">
                                         <i class="fa-solid fa-image text-lg mb-1"></i>
-                                        <p class="text-[9px]">Sila muat naik Gambar 4</p>
+                                        <p class="text-[9px]">Gambar 4</p>
                                     </div>
                                 </div>
-                                <p class="text-[10px] font-semibold text-center mt-1.5 text-slate-700 italic" id="pdfCap4">Gambar 4</p>
+                                <p class="text-[9px] font-bold text-center mt-1 text-black tracking-tight" id="pdfCap4">Gambar 4</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- PENANDATANGAN & PENGESAHAN -->
-                    <div class="grid grid-cols-2 gap-12 mt-6 pt-4 border-t border-slate-200">
-                        <div class="text-center">
-                            <p class="text-[10px] text-slate-500 font-bold uppercase">Disediakan oleh,</p>
-                            <div class="h-10"></div> <!-- Ruang tanda tangan -->
-                            <p class="text-xs font-bold text-slate-800 border-b border-slate-400 pb-0.5 inline-block min-w-[150px]" id="pdfDisediakanNama">Nama Penyelaras</p>
-                            <p class="text-[10px] text-slate-500 mt-1">Penyelaras Program</p>
+                    <!-- PENANDATANGAN & PENGESAHAN (KOTAK TANDATANGAN) -->
+                    <div class="grid grid-cols-2 gap-6 mt-5 pt-4 border-t border-slate-300">
+                        <!-- Kotak Penyelaras Program -->
+                        <div class="border border-slate-400 rounded-lg p-3 text-center bg-white/80 shadow-sm">
+                            <p class="text-[10px] text-blue-900 font-extrabold uppercase tracking-wider mb-2">Disediakan oleh:</p>
+                            <!-- Kotak khas tanda tangan -->
+                            <div class="h-14 my-2 border border-dashed border-slate-300 rounded bg-slate-50/50 flex items-center justify-center text-[9px] text-slate-400">
+                                ( Ruangan Tandatangan / Cap )
+                            </div>
+                            <p class="text-xs font-extrabold text-slate-900 border-b border-slate-400 pb-0.5 inline-block min-w-[150px]" id="pdfDisediakanNama">Nama Penyelaras</p>
+                            <p class="text-[10px] text-slate-500 font-medium mt-1">Penyelaras Program</p>
                         </div>
-                        <div class="text-center">
-                            <p class="text-[10px] text-slate-500 font-bold uppercase">Disahkan oleh,</p>
-                            <div class="h-10"></div> <!-- Ruang tanda tangan -->
-                            <p class="text-xs font-bold text-slate-800 border-b border-slate-400 pb-0.5 inline-block min-w-[150px]" id="pdfDisahkanNama">Nama Pengesah</p>
-                            <p class="text-[10px] text-slate-500 mt-1">Guru Besar / PK SK Sungai Kenyah</p>
+                        
+                        <!-- Kotak Guru Besar -->
+                        <div class="border border-slate-400 rounded-lg p-3 text-center bg-white/80 shadow-sm">
+                            <p class="text-[10px] text-purple-900 font-extrabold uppercase tracking-wider mb-2">Disahkan oleh:</p>
+                            <!-- Kotak khas tanda tangan -->
+                            <div class="h-14 my-2 border border-dashed border-slate-300 rounded bg-slate-50/50 flex items-center justify-center text-[9px] text-slate-400">
+                                ( Ruangan Tandatangan / Cap )
+                            </div>
+                            <p class="text-xs font-extrabold text-slate-900 border-b border-slate-400 pb-0.5 inline-block min-w-[150px]" id="pdfDisahkanNama">Nama Pengesah</p>
+                            <p class="text-[10px] text-slate-500 font-medium mt-1">Guru Besar / PK SK Sungai Kenyah</p>
                         </div>
                     </div>
                 </div>
@@ -345,12 +355,12 @@
 
     <!-- Custom Toast / Notification Modal -->
     <div id="toastMessage" class="fixed bottom-5 right-5 bg-slate-900 text-white text-sm px-5 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 z-50">
-        <span id="toastIcon" class="text-emerald-400"><i class="fa-solid fa-circle-check"></i></span>
+        <span id="toastIcon" class="text-blue-400"><i class="fa-solid fa-circle-check"></i></span>
         <span id="toastText">Draf laporan berjaya disimpan!</span>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-slate-800 text-slate-400 py-6 mt-8 border-t border-slate-700 text-center text-xs">
+    <footer class="bg-slate-950 text-slate-400 py-6 mt-8 border-t border-slate-800 text-center text-xs">
         <div class="max-w-7xl mx-auto px-4">
             <p>&copy; 2026 eOPR SK Sungai Kenyah. Dibina khas untuk kemudahan guru-guru SK Sg Kenyah.</p>
             <p class="text-[10px] text-slate-500 mt-1">Sistem Laporan Automatik Satu Muka Surat.</p>
@@ -386,7 +396,7 @@
             const div = document.createElement('div');
             div.className = "flex items-center gap-2 obj-item";
             div.innerHTML = `
-                <input type="text" oninput="kemaskiniLaporan()" placeholder="Objektif ${count}" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition obj-input">
+                <input type="text" oninput="kemaskiniLaporan()" placeholder="Objektif ${count}" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition obj-input">
                 <button type="button" onclick="buangObjektif(this)" class="text-rose-500 hover:text-rose-700 transition">
                     <i class="fa-solid fa-circle-minus text-base"></i>
                 </button>
@@ -496,7 +506,7 @@
             document.getElementById('inputTarikh').value = "2026-08-28";
             document.getElementById('inputTempat').value = "Dewan Rekreasi Kenyah & Kawasan Sekolah";
             document.getElementById('inputDisediakan').value = "Cikgu Nicholas anak Peter";
-            document.getElementById('inputDisahkan').value = "Puan Maria anak Robert (Guru Besar)";
+            document.getElementById('inputDisahkan').value = "Puan Maria anak Robert";
             document.getElementById('inputRumusan').value = "Program ini telah berjaya memupuk semangat patriotisme yang sangat tinggi dalam kalangan murid-murid SK Sungai Kenyah. Kehadiran ibu bapa amat menggalakkan dalam pameran seni kraf tangan kaum Kenyah. Semua aktiviti berjalan lancar tanpa sebarang masalah teknikal. Cadangan tahun hadapan adalah memperluas kategori pertandingan mewarna.";
 
             // Reset dan bina 3 objektif contoh
@@ -513,17 +523,17 @@
                 const div = document.createElement('div');
                 div.className = "flex items-center gap-2 obj-item";
                 div.innerHTML = `
-                    <input type="text" oninput="kemaskiniLaporan()" value="${obj}" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition obj-input">
+                    <input type="text" oninput="kemaskiniLaporan()" value="${obj}" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition obj-input">
                     ${index > 0 ? `<button type="button" onclick="buangObjektif(this)" class="text-rose-500 hover:text-rose-700 transition"><i class="fa-solid fa-circle-minus text-base"></i></button>` : ''}
                 `;
                 container.appendChild(div);
             });
 
-            // Isikan Gambar Sampel (SVG placeholder yang diubah ke Base64 / Imej Ilustrasi)
-            dataGambar[1] = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23a7f3d0'/><text x='50%27 y='50%27 font-family='sans-serif' font-size='16' font-weight='bold' fill='%23065f46' dominant-baseline='middle' text-anchor='middle'>[Gambar 1: Perasmian Program]</text></svg>";
-            dataGambar[2] = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23fed7aa'/><text x='50%27 y='50%27 font-family='sans-serif' font-size='16' font-weight='bold' fill='%239a3412' dominant-baseline='middle' text-anchor='middle'>[Gambar 2: Pertandingan Mewarna]</text></svg>";
-            dataGambar[3] = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23bfdbfe'/><text x='50%27 y='50%27 font-family='sans-serif' font-size='16' font-weight='bold' fill='%231e3a8a' dominant-baseline='middle' text-anchor='middle'>[Gambar 3: Hasil Kraf Murid]</text></svg>";
-            dataGambar[4] = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23ddd6fe'/><text x='50%27 y='50%27 font-family='sans-serif' font-size='16' font-weight='bold' fill='%234c1d95' dominant-baseline='middle' text-anchor='middle'>[Gambar 4: Penyampaian Hadiah]</text></svg>";
+            // Isikan Gambar Sampel (Guna warna Tema Biru/Ungu untuk Placeholder)
+            dataGambar[1] = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23bfdbfe'/><text x='50%27 y='50%27 font-family='sans-serif' font-size='14' font-weight='bold' fill='%231e3a8a' dominant-baseline='middle' text-anchor='middle'>[Gambar 1: Perasmian Program]</text></svg>";
+            dataGambar[2] = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23ddd6fe'/><text x='50%27 y='50%27 font-family='sans-serif' font-size='14' font-weight='bold' fill='%234c1d95' dominant-baseline='middle' text-anchor='middle'>[Gambar 2: Sesi Pembentangan]</text></svg>";
+            dataGambar[3] = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23c7d2fe'/><text x='50%27 y='50%27 font-family='sans-serif' font-size='14' font-weight='bold' fill='%23312e81' dominant-baseline='middle' text-anchor='middle'>[Gambar 3: Hasil Kraf Murid]</text></svg>";
+            dataGambar[4] = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23e0e7ff'/><text x='50%27 y='50%27 font-family='sans-serif' font-size='14' font-weight='bold' fill='%233730a3' dominant-baseline='middle' text-anchor='middle'>[Gambar 4: Penyampaian Hadiah]</text></svg>";
 
             document.getElementById('captionImg1').value = "Nyanyian Lagu Negaraku penuh semangat";
             document.getElementById('captionImg2').value = "Sesi rekaan kraf kreatif bersama ibu bapa";
@@ -531,7 +541,7 @@
             document.getElementById('captionImg4').value = "Penyampaian hadiah pemenang oleh Guru Besar";
 
             kemaskiniLaporan();
-            tunjukkanToast("Data contoh berjaya dimasukkan! Anda boleh menyunting semula maklumat ini.", "success");
+            tunjukkanToast("Data contoh bertema biru-ungu berjaya dimasukkan!", "success");
         }
 
         // Fungsi mengosongkan borang (Reset)
@@ -543,7 +553,7 @@
             const container = document.getElementById('objektifContainer');
             container.innerHTML = `
                 <div class="flex items-center gap-2 obj-item">
-                    <input type="text" oninput="kemaskiniLaporan()" placeholder="Objektif 1" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition obj-input">
+                    <input type="text" oninput="kemaskiniLaporan()" placeholder="Objektif 1" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition obj-input">
                 </div>
             `;
             
@@ -558,8 +568,6 @@
                 tunjukkanToast("Sila masukkan sekurang-kurangnya Tajuk Program untuk menyimpan draf.", "error");
                 return;
             }
-            
-            // Simulasikan penyimpanan
             tunjukkanToast("Draf laporan anda berjaya disimpan secara tempatan!", "success");
         }
 
@@ -570,18 +578,17 @@
 
             // Tetapan untuk html2pdf
             const pilihan = {
-                margin:       [0, 0, 0, 0], // Tiada margin untuk reka letak penuh A4
+                margin:       [0, 0, 0, 0], // Tiada margin luar untuk A4 OPR penuh
                 filename:     `eOPR_SK_Sungai_Kenyah_${tajuk.replace(/\s+/g, '_')}.pdf`,
                 image:        { type: 'jpeg', quality: 0.98 },
                 html2canvas:  { 
-                    scale: 3, // Skala resolusi tinggi
+                    scale: 3, // Skala resolusi tinggi untuk cetakan berkualiti
                     useCORS: true, 
                     letterRendering: true 
                 },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 
-            // Beritahu pengguna proses bermula
             tunjukkanToast("Sedang menjana PDF anda... Sila tunggu sebentar.", "info");
 
             // Lakukan penukaran HTML ke PDF
